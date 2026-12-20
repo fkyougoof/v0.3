@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anarchy Signal - Cutout Glitch</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#020006;overflow:hidden}
+body{display:grid;place-items:center;color:#d000ff;font-family:Arial,Helvetica,sans-serif}
+.screen{position:relative;width:100vw;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(170,0,255,.07) 4px 5px),radial-gradient(ellipse at center,#180020 0%,#050009 55%,#000 100%);overflow:hidden}
+.logo{width:min(68vw,68vh,520px);height:min(64vw,64vh,500px);filter:drop-shadow(0 0 10px #b000ff) drop-shadow(0 0 28px #7600ff);animation:jitter .16s infinite alternate}
+svg{width:100%;height:100%;overflow:visible}
+.ring{fill:none;stroke:#c000ff;stroke-width:9;stroke-linecap:round}
+.a-stroke{fill:none;stroke:#e100ff;stroke-width:16;stroke-linecap:square;stroke-linejoin:miter;filter:drop-shadow(2px 2px 0 #520079)}
+.edge{fill:none;stroke:#ff67ff;stroke-width:2;opacity:.8;stroke-linecap:round}
+.spray{fill:#d300ff;opacity:.85}
+.drip{fill:none;stroke:#c000f5;stroke-width:6;stroke-linecap:round}
+.slash{fill:none;stroke:#8b00c8;stroke-width:4;stroke-linecap:round}
+.crossbar{stroke-width:13}
+h1{margin:1vh 0 0;font-size:clamp(28px,6vw,64px);font-weight:900;letter-spacing:.06em;color:#d000ff;text-shadow:3px 0 #6b00ff,-3px 0 #ff00dd,0 0 18px #a000ff;animation:flicker .75s infinite alternate}
+.noise{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 18px,rgba(190,0,255,.13) 19px 20px);mix-blend-mode:screen;animation:scan .13s steps(2) infinite}
+@keyframes jitter{0%{transform:translate(0,0) skewX(0)}30%{transform:translate(2px,-1px) skewX(-.4deg)}70%{transform:translate(-2px,1px) skewX(.5deg)}100%{transform:translate(1px,0)}}
+@keyframes flicker{0%,18%,22%,62%,100%{opacity:1}20%,60%{opacity:.68}}@keyframes scan{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+
+/* Underground hacker-zine collage, inspired by glitch/poster aesthetics. */
+.screen{isolation:isolate;background:radial-gradient(ellipse at 50% 43%,#2b0646 0%,#10001e 33%,#03000a 70%),repeating-linear-gradient(90deg,#15011e 0 2px,#030006 2px 6px)}
+.screen:before{content:"";position:absolute;inset:-20%;opacity:.26;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 37px,#a500ff 38px 39px,transparent 40px 67px),repeating-linear-gradient(0deg,transparent 0 43px,#ffed60 44px 45px,transparent 46px 70px);transform:rotate(-12deg) scale(1.2);mask-image:radial-gradient(ellipse,black,transparent 70%)}
+.screen:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 2px,#0009 3px 4px);opacity:.35;z-index:5}
+.logo{position:relative;z-index:2;width:min(65vw,60vh,480px);height:min(65vw,60vh,480px);filter:drop-shadow(4px 4px 0 #050008) drop-shadow(-4px 0 #d500fb) drop-shadow(0 0 22px #7500ff);animation:jitter .19s steps(2,end) infinite alternate}
+.logo svg{filter:drop-shadow(7px 0 0 #14001f)}
+h1{position:relative;z-index:3;display:inline-block;background:#f2f0e8;color:#10041b;text-shadow:3px 2px #c48bfa,-2px -1px #fff;font-family:Impact,'Arial Black',sans-serif;font-style:italic;letter-spacing:.02em;line-height:1;padding:.13em .24em;transform:rotate(-3deg);box-shadow:10px 9px 0 #a500e7,-6px -5px 0 #101015;animation:tagjump 1.25s steps(2,end) infinite}
+.noise{z-index:4;opacity:.55}
+.sticker{position:absolute;z-index:3;font:800 clamp(10px,1.4vw,16px)/1.1 monospace;letter-spacing:.04em;padding:7px 10px;transform:rotate(-7deg);background:#e6ff50;color:#08070a;border:2px solid #0b0910;box-shadow:4px 4px 0 #9300db}
+.sticker.one{left:4%;top:12%}.sticker.two{right:5%;bottom:15%;transform:rotate(7deg);background:#f6f4ec;box-shadow:-5px 5px 0 #ad03ed}
+.barcode{position:absolute;z-index:1;bottom:5%;left:4%;width:125px;height:27px;opacity:.77;background:repeating-linear-gradient(90deg,#f1ecff 0 2px,transparent 2px 5px,#d500ff 5px 7px,transparent 7px 10px)}
+.ghost{position:absolute;z-index:1;font:900 clamp(50px,18vw,220px)/1 Impact, sans-serif;color:#240b36;text-shadow:1px 0 #6f128a;transform:rotate(-15deg);top:14%;right:-3%;pointer-events:none}
+.mesh{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(#d000ff 1px,transparent 1.5px);background-size:9px 9px;opacity:.12;mask-image:linear-gradient(90deg,black,transparent 42%,transparent 75%,black)}
+.fragment{position:absolute;z-index:2;pointer-events:none;height:8px;background:linear-gradient(90deg,#d8fb4c 35%,#111 35% 45%,#f0eeff 45% 70%,#9a00ff 70%);opacity:.9;animation:chip 3.3s steps(1,end) infinite}.fragment.a{width:18%;top:36%;left:7%}.fragment.b{width:12%;top:53%;right:8%;animation-delay:-1.7s}.fragment.c{width:23%;bottom:27%;left:3%;height:3px;animation-delay:-.9s}
+@keyframes chip{0%,83%,100%{opacity:0;transform:translateX(0)}84%{opacity:1;transform:translateX(13px)}88%{opacity:.8;transform:translateX(-8px)}92%{opacity:0}}
+@keyframes tagjump{0%,90%,100%{filter:none}92%{filter:invert(1);transform:translate(3px,-1px) rotate(-3deg)}95%{filter:none;transform:translate(-2px,2px) rotate(-3deg)}}
+@media(max-width:480px){.sticker{font-size:9px;padding:5px}.sticker.one{top:9%;left:3%}.sticker.two{right:3%;bottom:11%}.logo{width:75vw;height:75vw}}
+@media(prefers-reduced-motion:reduce){.logo,.noise,h1,.fragment{animation:none!important}}
+
+/* Fast hacked-in reveal: vanish, burst onto screen, oversized impact, settle. */
+.logo{transform-origin:50% 50%;animation:logo-pop 7s steps(1,end) infinite!important;will-change:transform,opacity,filter}
+.logo:before,.logo:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:repeating-linear-gradient(0deg,transparent 0 15px,#e9ff61 15px 19px,transparent 19px 32px);mix-blend-mode:screen;z-index:5;animation:reveal-static 7s steps(1,end) infinite}
+.logo:after{background:repeating-linear-gradient(90deg,transparent 0 30px,#fffdff 30px 34px,transparent 34px 42px);animation-delay:-.07s}
+@keyframes logo-pop{
+  0%,2% {opacity:0;transform:scale(.15) translateY(100px) skewX(25deg);filter:brightness(5)}
+  3% {opacity:1;transform:scale(1.55) translate(-16px,9px) skewX(-18deg);filter:brightness(2) contrast(2)}
+  4% {opacity:1;transform:scale(.74) translate(14px,-7px) skewX(12deg);filter:invert(1)}
+  5% {opacity:1;transform:scale(1.18) translate(-8px,0) skewX(-6deg);filter:contrast(2)}
+  6% {opacity:1;transform:scale(.96) translate(3px,1px);filter:none}
+  7% {opacity:1;transform:scale(1.04);filter:drop-shadow(4px 0 #efedff)}
+  8%,54% {opacity:1;transform:scale(1);filter:none}
+  55% {opacity:1;transform:scale(1.02) translateX(7px) skewX(3deg);filter:drop-shadow(-11px 0 #dbfa40)}
+  56%,96% {opacity:1;transform:scale(1);filter:none}
+  97% {opacity:1;transform:scale(1.04) skew(-8deg);filter:invert(1)}
+  98%,100% {opacity:0;transform:scale(.5) translateY(25px);filter:none}
+}
+@keyframes reveal-static{0%,2%,8%,100%{opacity:0}3%,5%{opacity:.9;transform:translateX(11px)}4%,6%{opacity:.6;transform:translateX(-15px)}7%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.logo,.logo:before,.logo:after{animation:none!important;opacity:1;transform:none}}
+
+/* Three crossed-out symbol stickers, independent of the central logo. */
+.symbol-row{position:absolute;z-index:3;left:50%;bottom:2.1%;transform:translateX(-50%);display:flex;gap:clamp(8px,2vw,25px);align-items:center;justify-content:center;pointer-events:none}
+.symbol-card{width:clamp(68px,9vw,93px);height:clamp(68px,9vw,93px);background:#10081d;border:2px solid #eee6ff;box-shadow:4px 4px 0 #b300fc,-2px -2px 0 #0a060e;transform:rotate(-5deg);padding:4px;position:relative}
+.symbol-card:nth-child(2){transform:rotate(5deg)}.symbol-card:nth-child(3){transform:rotate(-3deg)}
+.symbol-card svg{display:block;width:100%;height:100%}
+.symbol-card .ink{stroke:#eeeaf4;stroke-width:5;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.symbol-card .cross{stroke:#fb315f;stroke-width:10;stroke-linecap:square;fill:none;filter:drop-shadow(1px 1px 0 #000)}
+@media(max-width:480px){.symbol-row{bottom:2%;gap:10px}.symbol-card{width:64px;height:64px}.symbol-card .cross{stroke-width:11}}
+
+.symbol-row{left:auto;right:clamp(10px,2.5vw,34px);top:clamp(10px,2.5vh,24px);bottom:auto;transform:none;gap:clamp(4px,.9vw,12px);z-index:6}
+.symbol-card,.symbol-card:nth-child(2),.symbol-card:nth-child(3){width:clamp(40px,5.2vw,58px);height:clamp(40px,5.2vw,58px);padding:0;background:none;border:0;box-shadow:none;transform:none}
+.symbol-card .ink{stroke-width:5.5}.symbol-card .cross{stroke:#ff315f;stroke-width:9}
+@media(max-width:480px){.symbol-row{top:8px;right:8px;gap:3px}.symbol-card,.symbol-card:nth-child(2),.symbol-card:nth-child(3){width:36px;height:36px}}
+
+/* Cut-and-paste underground flyer: harsh ink, dirt, halftone and deliberate misregistration. */
+html,body{background:#080808}
+.screen{background:#090909!important;isolation:isolate}
+.screen:before{content:"";inset:0;transform:none;opacity:.7;mask-image:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#17131d 3px 4px,transparent 4px 9px),radial-gradient(ellipse at center,#25112c 0%,transparent 63%)}
+.screen:after{background:repeating-linear-gradient(90deg,transparent 0 90px,#ddd1df12 90px 91px,transparent 91px 144px),repeating-linear-gradient(0deg,transparent 0 114px,#f1eaee0b 114px 116px,transparent 116px 201px);opacity:.6;z-index:1}
+.logo{z-index:3;filter:none!important;mix-blend-mode:normal;transform-origin:center}
+.logo svg{filter:drop-shadow(4px 3px 0 #b42bd2) drop-shadow(-2px -1px 0 #080808)!important}
+.logo:before{display:none}.logo:after{background:repeating-linear-gradient(0deg,transparent 0 21px,#aa60d5 21px 22px,transparent 22px 35px);mix-blend-mode:multiply}
+h1{font-family:Impact,'Arial Narrow','Arial Black',sans-serif;font-size:clamp(30px,6.1vw,76px);font-style:normal;font-weight:900;letter-spacing:-.025em;line-height:.9;background:#ede9dd;color:#0c0b0d;padding:.09em .18em;transform:rotate(-2deg) skewX(-4deg);text-shadow:2px 2px #b7acbd;box-shadow:7px 7px 0 #a72bc8,-4px -3px 0 #060606;filter:contrast(1.5);animation:tagjump 1.25s steps(2,end) infinite}
+.noise{background:repeating-linear-gradient(0deg,transparent 0 11px,#e9dbec14 11px 12px,transparent 12px 29px);mix-blend-mode:normal;opacity:.45;z-index:4}
+.mesh{opacity:.27;background:radial-gradient(#d3c2d6 1px,transparent 1.5px);background-size:7px 7px;mask-image:linear-gradient(90deg,black,transparent 55%,transparent 90%,black)}
+.symbol-row{z-index:8;gap:8px;right:18px;top:16px;filter:grayscale(.2)}
+.symbol-card,.symbol-card:nth-child(2),.symbol-card:nth-child(3){width:46px;height:46px;filter:contrast(1.4)}
+.symbol-card .cross{stroke:#e84557;stroke-width:10;filter:none}
+/* Torn paper strips instead of generic neon UI stickers. */
+.paper-strip{position:absolute;z-index:2;height:17px;background:repeating-linear-gradient(90deg,#e9e3dc 0 11px,#0f0d10 11px 14px,#d0bdd3 14px 18px,#111 18px 27px);opacity:.72;clip-path:polygon(0 45%,5% 12%,11% 42%,17% 2%,25% 32%,34% 8%,46% 23%,56% 6%,63% 28%,74% 15%,82% 33%,94% 4%,100% 58%,100% 95%,87% 76%,75% 100%,66% 78%,55% 92%,42% 74%,33% 100%,22% 75%,11% 94%,0 72%)}
+.paper-strip.left{left:-3%;top:37%;width:32%;transform:rotate(-12deg)}
+.paper-strip.right{right:-3%;bottom:29%;width:27%;transform:rotate(11deg);height:12px}
+.microtype{position:absolute;z-index:2;left:3%;bottom:5%;color:#c7bbbb;font:700 10px/1.2 monospace;letter-spacing:.18em;transform:rotate(-4deg);opacity:.72}
+@media(max-width:480px){.symbol-card,.symbol-card:nth-child(2),.symbol-card:nth-child(3){width:35px;height:35px}.symbol-row{top:9px;right:9px;gap:4px}.microtype{font-size:8px}}
+@media(prefers-reduced-motion:reduce){h1,.logo{animation:none!important}}
+</style></head>
+<body><main class="screen">
+<div class="mesh" aria-hidden="true"></div>
+
+<div class="symbol-row" aria-label="Freemason square and compasses, six-pointed star, and Canadian flag, each marked with an X">
+<div class="symbol-card" role="img" aria-label="Freemason square and compasses crossed out">
+<svg viewBox="0 0 100 100" aria-hidden="true"><g class="ink"><path d="M50 9 L17 80 M50 9 L83 80 M17 52 L50 86 L83 52"/><path d="M29 61 L50 82 L71 61"/></g><text x="50" y="60" text-anchor="middle" font-size="25" font-weight="bold" fill="#eeeaf4" font-family="serif">G</text><path class="cross" d="M13 13 L87 87 M87 13 L13 87"/></svg></div>
+<div class="symbol-card" role="img" aria-label="Six-pointed star crossed out">
+<svg viewBox="0 0 100 100" aria-hidden="true"><g class="ink"><path d="M50 13 L85 76 L15 76 Z M50 88 L15 25 L85 25 Z"/></g><path class="cross" d="M13 13 L87 87 M87 13 L13 87"/></svg></div>
+<div class="symbol-card" role="img" aria-label="Canadian flag crossed out">
+<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="7" y="23" width="86" height="54" fill="#161021"/><rect x="7" y="23" width="21" height="54" fill="#dedbe4"/><rect x="72" y="23" width="21" height="54" fill="#dedbe4"/><path fill="#e7e3ee" d="M50 30 L55 40 L63 36 L61 47 L69 49 L59 56 L62 65 L52 62 L52 71 L48 71 L48 62 L38 65 L41 56 L31 49 L39 47 L37 36 L45 40 Z"/><path class="cross" d="M13 13 L87 87 M87 13 L13 87"/></svg></div>
+</div>
+<div class="paper-strip left" aria-hidden="true"></div><div class="paper-strip right" aria-hidden="true"></div><div class="microtype" aria-hidden="true">// CUT / COPY / RESIST</div>
+<div class="logo" aria-label="Anarchy A symbol">
+<svg viewBox="0 0 300 300" role="img" aria-label="Jagged punk anarchy A graffiti symbol">
+  <g fill="#f0ebe2" stroke="none">
+    <!-- Angular, torn circle with irregular pointed ends -->
+    <path d="M147 43 C204 37 250 75 263 126 L248 108 C225 70 189 57 151 60 C104 63 72 87 56 126 L45 160 C40 112 77 63 120 50 Z"/>
+    <path d="M263 122 C276 171 255 224 220 247 L238 253 C279 214 285 167 263 122Z"/>
+    <path d="M222 244 C179 276 112 268 72 237 L61 244 C110 290 186 289 230 257Z"/>
+    <path d="M69 232 C41 207 32 164 46 124 L41 146 C31 177 41 219 62 243 Z"/>
+    <!-- Wild asymmetric A: blade-like legs, pointed crown and torn edges -->
+    <path d="M42 275 L78 226 L145 25 L157 13 L174 83 L159 58 L104 229 L94 241 L78 291 L83 258Z"/>
+    <path d="M151 29 L173 68 L246 249 L261 291 L238 269 L228 285 L209 233 L161 103 L145 65Z"/>
+    <!-- Uneven long crossing slash, with aggressively splintered tips -->
+    <path d="M11 223 L35 202 L22 206 L71 174 L270 118 L290 95 L275 115 L299 102 L278 127 L292 121 L260 143 L63 197 L20 230 L41 211Z"/>
+    <!-- Sawtooth scrapes and chips, more jagged than spray-paint drips -->
+    <path d="M47 143 L38 166 L37 183 L31 203 L39 189 L44 169Z"/>
+    <path d="M72 250 L65 274 L87 244Z M242 253 L266 282 L255 252Z"/>
+    <path d="M122 82 L130 61 L129 92Z M195 84 L215 94 L201 92Z"/>
+  </g>
+  <g fill="none" stroke="#a780b1" stroke-width="1.7" opacity=".8" stroke-linecap="square">
+    <path d="M54 165 Q54 77 139 54 M171 57 Q235 62 259 132 M252 205 Q238 247 202 258"/>
+    <path d="M55 259 L149 31 M169 78 L247 264 M27 216 L276 120"/>
+  </g>
+  <g stroke="#4f3d5b" fill="none" stroke-width="2" opacity=".8">
+    <path d="M59 161 L47 192 M100 233 L88 258 M185 180 L193 201 M261 140 L275 131"/>
+  </g>
+</svg></div>
+<h1>GET FUCKED</h1><div class="noise"></div>
+</main></body></html>
